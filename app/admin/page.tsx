@@ -1,6 +1,8 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_PRICING, MODES, type Extra, type Mode, type Pricing } from '../../lib/pricing';
+import { upload } from '@vercel/blob/client';
+import { CATEGORIES, type Category, type GalleryProject, type Photo } from '../../lib/gallery';
 
 // Սեփականատիրոջ էջ. գրանցումներ, գներ, այցելություններ (մուտքը՝ ADMIN_PASSWORD)
 
@@ -20,7 +22,7 @@ export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-  const [tab, setTab] = useState<'bookings' | 'prices' | 'stats'>('bookings');
+  const [tab, setTab] = useState<'bookings' | 'projects' | 'prices' | 'stats'>('bookings');
 
   const api: Api = useCallback(async (url, init = {}) => {
     const r = await fetch(url, { ...init, cache: 'no-store', headers: { ...(init.headers || {}), 'x-admin-password': pw, ...(init.body ? { 'Content-Type': 'application/json' } : {}) } });
@@ -41,7 +43,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     try { const s = sessionStorage.getItem('admpw') || sessionStorage.getItem('bkpw'); if (s) { setPw(s); login(s); } } catch {}
-    try { const t = new URLSearchParams(window.location.search).get('tab'); if (t === 'prices' || t === 'stats') setTab(t); } catch {}
+    try { const t = new URLSearchParams(window.location.search).get('tab'); if (t === 'prices' || t === 'stats' || t === 'projects') setTab(t); } catch {}
   }, [login]);
 
   if (!authed) return (
@@ -63,11 +65,12 @@ export default function AdminPage() {
         <button className="adminLogout" onClick={() => { try { sessionStorage.removeItem('admpw'); sessionStorage.removeItem('bkpw'); } catch {} setAuthed(false); setPw(''); }}>Ելք</button>
       </div>
       <nav className="adminTabs">
-        {([['bookings', 'Գրանցումներ'], ['prices', 'Գներ'], ['stats', 'Այցելություններ']] as const).map(([k, l]) => (
+        {([['bookings', 'Գրանցումներ'], ['projects', 'Նախագծեր'], ['prices', 'Գներ'], ['stats', 'Այցելություններ']] as const).map(([k, l]) => (
           <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>
         ))}
       </nav>
       {tab === 'bookings' && <Bookings api={api} />}
+      {tab === 'projects' && <Projects api={api} pw={pw} />}
       {tab === 'prices' && <Prices api={api} />}
       {tab === 'stats' && <Stats api={api} />}
     </main>
@@ -338,6 +341,175 @@ function Stats({ api }: { api: Api }) {
         </>
       )}
       {!s && !err && <p className="adminEmpty">Բեռնվում է…</p>}
+    </section>
+  );
+}
+
+/* ---------------- Նախագծեր (նկարներ) ---------------- */
+
+const CAT_LABEL: Record<Category, string> = { renovation: 'Վերանորոգում', residential: 'Բնակելի տուն', pool: 'Լողավազան', public: 'Հասարակական շենք' };
+const CAT_WHERE: Record<Category, string> = { renovation: 'Վերանորոգում էջում և Նախագծեր էջում', residential: 'Բնակելի տներ էջում և Նախագծեր էջում', pool: 'Լողավազաններ էջում և Նախագծեր էջում', public: 'Հասարակական շենքեր էջում և Նախագծեր էջում' };
+const newId = () => Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+
+// Նկարը փոքրացնում ենք մինչև 2000px և վերածում JPEG-ի, որ արագ բեռնվի
+async function shrink(file: File): Promise<{ blob: Blob; w: number; h: number }> {
+  const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' } as ImageBitmapOptions).catch(() => createImageBitmap(file));
+  const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  c.getContext('2d')!.drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise<Blob>((res, rej) => c.toBlob(b => (b ? res(b) : rej(new Error('encode'))), 'image/jpeg', 0.86));
+  return { blob, w, h };
+}
+
+function L3Fields({ label, value, onChange, area = false, max = 120 }: { label: string; value: { hy: string; en: string; ru: string }; onChange: (v: { hy: string; en: string; ru: string }) => void; area?: boolean; max?: number }) {
+  const one = (k: 'hy' | 'en' | 'ru', l: string) => (
+    <label className="admField" key={k}><span>{label} {l}</span><div>
+      {area ? <textarea rows={4} maxLength={max} value={value[k]} placeholder={k === 'hy' ? '' : value.hy} onChange={e => onChange({ ...value, [k]: e.target.value })} />
+        : <input maxLength={max} value={value[k]} placeholder={k === 'hy' ? '' : value.hy} onChange={e => onChange({ ...value, [k]: e.target.value })} />}
+    </div></label>
+  );
+  return <div className="admGrid3">{one('hy', '(հայերեն)')}{one('en', '(անգլերեն)')}{one('ru', '(ռուսերեն)')}</div>;
+}
+
+function Projects({ api, pw }: { api: Api; pw: string }) {
+  const [list, setList] = useState<GalleryProject[] | null>(null);
+  const [edit, setEdit] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState('');
+  const [canUpload, setCanUpload] = useState(true);
+
+  useEffect(() => {
+    api<{ projects: GalleryProject[]; uploads: boolean }>('/api/admin/gallery').then(r => {
+      if (r.ok) { setList(r.data.projects); setCanUpload(r.data.uploads); } else setMsg({ ok: false, text: errText(r.data.error) });
+    }).catch(() => setMsg({ ok: false, text: 'Կապի խնդիր։' }));
+  }, [api]);
+
+  const save = async (next: GalleryProject[], okText = 'Պահպանված է։') => {
+    setBusy(true); setMsg(null);
+    try {
+      const r = await api<{ projects: GalleryProject[] }>('/api/admin/gallery', { method: 'PUT', body: JSON.stringify({ projects: next }) });
+      if (r.ok) { setList(r.data.projects); setMsg({ ok: true, text: okText }); return true; }
+      setMsg({ ok: false, text: errText(r.data.error) }); return false;
+    } catch { setMsg({ ok: false, text: 'Կապի խնդիր։' }); return false; } finally { setBusy(false); }
+  };
+
+  if (!list) return <p className="adminEmpty">{msg?.text || 'Բեռնվում է…'}</p>;
+  const cur = list.find(p => p.id === edit) || null;
+  const patch = (ch: Partial<GalleryProject>) => setList(list.map(p => (p.id === edit ? { ...p, ...ch, updatedAt: new Date().toISOString() } : p)));
+
+  const addProject = () => {
+    const p: GalleryProject = { id: newId(), category: 'renovation', published: false, title: { hy: '', en: '', ru: '' }, subtitle: { hy: '', en: '', ru: '' }, description: { hy: '', en: '', ru: '' }, photos: [], cover: 0, createdAt: new Date().toISOString() };
+    setList([p, ...list]); setEdit(p.id); setMsg(null);
+  };
+
+  const onFiles = async (files: FileList | null) => {
+    if (!files || !cur) return;
+    const arr = Array.from(files).filter(f => f.type.startsWith('image/') || /\.(heic|heif|jpe?g|png|webp)$/i.test(f.name));
+    const added: Photo[] = [];
+    setBusy(true); setMsg(null);
+    for (let i = 0; i < arr.length; i++) {
+      setProgress(`Բեռնվում է ${i + 1} / ${arr.length}…`);
+      try {
+        const { blob, w, h } = await shrink(arr[i]);
+        const res = await upload(`projects/${cur.id}/photo.jpg`, blob, { access: 'public', handleUploadUrl: '/api/admin/gallery/upload', headers: { 'x-admin-password': pw }, contentType: 'image/jpeg' });
+        added.push({ url: res.url, w, h });
+      } catch (e) { console.error(e); setMsg({ ok: false, text: `«${arr[i].name}» նկարը չհաջողվեց բեռնել։` }); }
+    }
+    setProgress('');
+    const next = list.map(p => (p.id === cur.id ? { ...p, photos: [...p.photos, ...added] } : p));
+    setList(next);
+    if (added.length) await save(next, `${added.length} նկար ավելացվեց և պահպանվեց։`); else setBusy(false);
+  };
+
+  const move = (i: number, d: number) => {
+    if (!cur) return; const ph = [...cur.photos]; const j = i + d; if (j < 0 || j >= ph.length) return;
+    [ph[i], ph[j]] = [ph[j], ph[i]];
+    let cover = cur.cover; if (cover === i) cover = j; else if (cover === j) cover = i;
+    patch({ photos: ph, cover });
+  };
+  const removePhoto = (i: number) => {
+    if (!cur || !confirm('Ջնջե՞լ այս նկարը։')) return;
+    const ph = cur.photos.filter((_, k) => k !== i);
+    patch({ photos: ph, cover: cur.cover > i ? cur.cover - 1 : cur.cover === i ? 0 : cur.cover });
+  };
+
+  if (cur) return (
+    <section className="admPrices">
+      <div className="adminBar"><h2>{cur.title.hy || 'Նոր նախագիծ'}</h2><button className="adminLogout" onClick={() => { setEdit(null); setMsg(null); }}>← Բոլոր նախագծերը</button></div>
+      {!canUpload && <p className="admWarn">Նկարների պահոցը միացված չէ (BLOB_READ_WRITE_TOKEN)։</p>}
+      <div className="admCard">
+        <h3>Բաժին</h3>
+        <div className="admCats">{CATEGORIES.map(c => <button key={c} className={cur.category === c ? 'on' : ''} onClick={() => patch({ category: c })}>{CAT_LABEL[c]}</button>)}</div>
+        <p className="admNote">Կերևա {CAT_WHERE[cur.category]}։</p>
+      </div>
+      <div className="admCard">
+        <h3>Տեքստ</h3>
+        <L3Fields label="Անուն" value={cur.title} onChange={v => patch({ title: v })} />
+        <L3Fields label="Կարճ տող" value={cur.subtitle} onChange={v => patch({ subtitle: v })} />
+        <p className="admNote">Օրինակ՝ անուն «Բնակարանի վերանորոգում», կարճ տող «Երևան, Արաբկիր · 85 մ²»։ Անգլերենն ու ռուսերենը կարող եք թողնել դատարկ, այդ դեպքում կերևա հայերենը։</p>
+        <L3Fields label="Նկարագրություն" value={cur.description} onChange={v => patch({ description: v })} area max={2000} />
+      </div>
+      <div className="admCard">
+        <h3>Նկարներ <span className="admCount">({cur.photos.length})</span></h3>
+        <label className={`admUpload ${busy ? 'off' : ''}`}>
+          <input type="file" accept="image/*" multiple disabled={busy || !canUpload} onChange={e => { onFiles(e.target.files); e.target.value = ''; }} />
+          <b>+ Ավելացնել նկարներ</b><span>{progress || 'Կարող եք ընտրել միանգամից մի քանի նկար հեռախոսից կամ համակարգչից'}</span>
+        </label>
+        <div className="admPhotos">
+          {cur.photos.map((f, i) => (
+            <figure key={f.url} className={i === cur.cover ? 'cover' : ''}>
+              <img src={f.url} alt="" loading="lazy" />
+              {i === cur.cover && <em>Գլխավոր</em>}
+              <figcaption>
+                <button title="Դեպի ձախ" onClick={() => move(i, -1)} disabled={i === 0}>‹</button>
+                <button title="Դարձնել գլխավոր" onClick={() => patch({ cover: i })} disabled={i === cur.cover}>★</button>
+                <button title="Դեպի աջ" onClick={() => move(i, 1)} disabled={i === cur.photos.length - 1}>›</button>
+                <button title="Ջնջել" className="del" onClick={() => removePhoto(i)}>✕</button>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="admNote">★ նշված նկարը երևում է քարտի վրա և էջի վերևում։</p>
+      </div>
+      <div className="admSave">
+        <label className="adminToggle admPublish"><input type="checkbox" checked={cur.published} onChange={e => patch({ published: e.target.checked })} /> Ցույց տալ կայքում</label>
+        <button className="button gold" disabled={busy} onClick={() => {
+          if (!cur.title.hy.trim()) { setMsg({ ok: false, text: 'Գրեք նախագծի անունը (հայերեն)։' }); return; }
+          if (cur.published && !cur.photos.length) { setMsg({ ok: false, text: 'Կայքում ցույց տալու համար ավելացրեք գոնե մեկ նկար։' }); return; }
+          save(list, cur.published ? 'Պահպանված է և երևում է կայքում (մինչև 1 րոպեում)։' : 'Պահպանված է (կայքում դեռ չի երևում)։');
+        }}>{busy ? 'Սպասեք…' : 'Պահպանել'}</button>
+        <button className="adminCancel" disabled={busy} onClick={async () => {
+          if (!confirm('Ջնջե՞լ ամբողջ նախագիծը իր բոլոր նկարներով։')) return;
+          const next = list.filter(p => p.id !== cur.id);
+          if (await save(next, 'Նախագիծը ջնջված է։')) setEdit(null);
+        }}>Ջնջել նախագիծը</button>
+        {msg && <small className={msg.ok ? 'ok' : 'bad'}>{msg.text}</small>}
+      </div>
+    </section>
+  );
+
+  return (
+    <section>
+      <div className="adminBar">
+        <h2>Նախագծեր <span>({list.length})</span></h2>
+        <button className="button gold" onClick={addProject}>+ Նոր նախագիծ</button>
+      </div>
+      {msg && <p className={msg.ok ? 'admOk' : 'adminErr'}>{msg.text}</p>}
+      {!list.length && <p className="adminEmpty">Դեռ նախագիծ չկա։ Սեղմեք «+ Նոր նախագիծ», ընտրեք բաժինը (օրինակ՝ Վերանորոգում) և ավելացրեք նկարներ։</p>}
+      <div className="admProjList">
+        {list.map(p => {
+          const c = p.photos[p.cover] || p.photos[0];
+          return (
+            <button key={p.id} className="admProj" onClick={() => { setEdit(p.id); setMsg(null); }}>
+              <i style={c ? { backgroundImage: `url(${c.url})` } : undefined}>{!c && 'Նկար չկա'}</i>
+              <span><b>{p.title.hy || 'Անանուն'}</b><small>{CAT_LABEL[p.category]} · {p.photos.length} նկար</small></span>
+              <em className={p.published ? 'on' : ''}>{p.published ? 'Կայքում է' : 'Թաքնված'}</em>
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }
