@@ -758,3 +758,25 @@ export const booking = {
     monthsShort: ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
   }
 };
+
+// Ադմինից ավելացվող նախագծեր
+export const galleryText = {
+  hy: {
+    tag: { renovation: 'ՎԵՐԱՆՈՐՈԳՈՒՄ', residential: 'ԲՆԱԿԵԼԻ', pool: 'ԼՈՂԱՎԱԶԱՆ', public: 'ՀԱՍԱՐԱԿԱԿԱՆ' },
+    renovationEyebrow: 'ԸՆՏՐՎԱԾ ԱՇԽԱՏԱՆՔ', renovationTitle1: 'Մեր վերանորոգած', renovationTitle2: 'տարածքները։',
+    publicEyebrow: 'ՀԱՍԱՐԱԿԱԿԱՆ ՇԵՆՔԵՐ', publicTitle1: 'Հասարակական', publicTitle2: 'նախագծեր։',
+    morePhotos: 'լուսանկար', loading: 'Բեռնվում է…', notFound: 'Նախագիծը չի գտնվել։', back: 'Բոլոր նախագծերը', cta: 'Ունե՞ք նման նախագիծ', ctaButton: 'Պատվիրել այցելություն և չափագրում'
+  },
+  en: {
+    tag: { renovation: 'RENOVATION', residential: 'RESIDENTIAL', pool: 'POOL', public: 'PUBLIC' },
+    renovationEyebrow: 'SELECTED WORK', renovationTitle1: 'Spaces we have', renovationTitle2: 'renovated.',
+    publicEyebrow: 'PUBLIC BUILDINGS', publicTitle1: 'Public', publicTitle2: 'projects.',
+    morePhotos: 'photos', loading: 'Loading…', notFound: 'Project not found.', back: 'All projects', cta: 'Planning something similar?', ctaButton: 'Book a Visit & Measurement'
+  },
+  ru: {
+    tag: { renovation: 'РЕМОНТ', residential: 'ЖИЛОЙ ДОМ', pool: 'БАССЕЙН', public: 'ОБЩЕСТВЕННОЕ' },
+    renovationEyebrow: 'ИЗБРАННЫЕ РАБОТЫ', renovationTitle1: 'Пространства,', renovationTitle2: 'которые мы обновили.',
+    publicEyebrow: 'ОБЩЕСТВЕННЫЕ ЗДАНИЯ', publicTitle1: 'Общественные', publicTitle2: 'проекты.',
+    morePhotos: 'фото', loading: 'Загрузка…', notFound: 'Проект не найден.', back: 'Все проекты', cta: 'Планируете похожий проект?', ctaButton: 'Заказать выезд и замер'
+  }
+};

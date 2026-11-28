@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Reveal from './Reveal';
 import ProjectCard from './ProjectCard';
 import CompletedPools from './CompletedPools';
+import GalleryProjects from './GalleryProjects';
 import { useLanguage } from './LanguageContext';
 import { poolCardsByLang } from '../content/siteContent';
 import { common, home, projectsArchive, serviceProjects } from '../content/i18n';
@@ -37,6 +38,7 @@ export default function ServiceProjects({ kind }: { kind: 'pool' | 'residential'
           </div>
         </Reveal>
       )}
+      <div className="galleryAfter"><GalleryProjects category={kind === 'pool' ? 'pool' : 'residential'} bare /></div>
     </section>
   );
 }
