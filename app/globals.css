@@ -443,3 +443,7 @@
 .admProj em.on{border-color:#8fd19e;color:#8fd19e}
 @media(max-width:600px){.admProj{grid-template-columns:84px 1fr}.admProj i{height:64px}.admProj em{grid-column:2;justify-self:start}}
 .galleryProjects .sectionTop{grid-template-columns:1fr}
+/* Scroll animation as canvas frames: static blurred backdrop instead of a second video */
+.vidFrames canvas.vidEl{background-size:cover;background-position:center;background-repeat:no-repeat}
+@media(min-width:851px){.vidFrames.vidWide .vidBackdrop{display:block!important;filter:blur(26px) brightness(.45) saturate(1.05);transform:scale(1.12)}}
+@media(max-width:850px){.vidFrames.vidMobileFull canvas.vidEl{background-position:center top}}
