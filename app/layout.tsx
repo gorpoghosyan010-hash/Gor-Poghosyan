@@ -38,7 +38,19 @@ const jsonLd = {
   alternateName: ALT_NAMES,
   url: siteUrl,
   description: pageMeta['/'].hy.description,
-  areaServed: 'Armenia',
+  areaServed: [{ '@type': 'City', name: 'Yerevan' }, { '@type': 'Country', name: 'Armenia' }],
+  knowsLanguage: ['hy', 'ru', 'en'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Շինարարական ծառայություններ',
+    itemListElement: [
+      ['Լողավազանի կառուցում', 'Swimming pool construction', '/services/pools'],
+      ['Տան կառուցում', 'House construction', '/services/residential'],
+      ['Բնակարանի և տան վերանորոգում', 'Apartment and house renovation', '/services/renovation'],
+      ['Հասարակական շենքերի կառուցում', 'Public building construction', '/services/public-works'],
+      ['Անվճար այցելություն և չափագրում', 'Free site visit and measurement', '/booking']
+    ].map(([hy, en, path]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: hy, alternateName: en, url: `${siteUrl}${path}` } }))
+  },
   address: { '@type': 'PostalAddress', addressLocality: 'Yerevan', addressCountry: 'AM' },
   ...(siteConfig.email ? { email: siteConfig.email } : {}),
   ...(siteConfig.phone ? { telephone: siteConfig.phone } : {}),
