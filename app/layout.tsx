@@ -37,6 +37,8 @@ const jsonLd = {
   name: SITE_NAME,
   alternateName: ALT_NAMES,
   url: siteUrl,
+  logo: `${siteUrl}/brand/garon-logo-dark.png`,
+  image: `${siteUrl}/opengraph-image.jpg`,
   description: pageMeta['/'].hy.description,
   areaServed: [{ '@type': 'City', name: 'Yerevan' }, { '@type': 'Country', name: 'Armenia' }],
   knowsLanguage: ['hy', 'ru', 'en'],
