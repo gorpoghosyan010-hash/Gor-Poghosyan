@@ -63,8 +63,15 @@ const VALID = new Set<string>([
   '/', ...PAGES.map((p) => `/${p}`), ...PROJECTS.map((p) => `/projects/${p}`), ...SERVICES.map((s) => `/services/${s}`)
 ]);
 
+// Հին հիմնական հասցեն ուղղորդում ենք պաշտոնական դոմենին (Google-ում կրկնօրինակներ չլինեն)
+const OLD_HOSTS = new Set(['gor-poghosyan.vercel.app', 'www.garon.am']);
+
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
+  const host = (req.headers.get('host') || '').toLowerCase();
+  if (OLD_HOSTS.has(host)) {
+    return NextResponse.redirect(`https://garon.am${pathname}${req.nextUrl.search}`, 308);
+  }
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (VALID.has(clean)) return NextResponse.next();
   const target = resolve(clean);

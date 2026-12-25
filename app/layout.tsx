@@ -7,7 +7,7 @@ import Footer from '../components/Footer';
 import Splash from '../components/Splash';
 import PageTitle from '../components/PageTitle';
 import { LanguageProvider } from '../components/LanguageContext';
-import { pageMeta, siteUrl, SITE_NAME } from '../content/seo';
+import { pageMeta, siteUrl, SITE_NAME, ALT_NAMES } from '../content/seo';
 import { siteConfig } from '../content/siteConfig';
 
 // Montserrat-ը հայկական տառեր չունի, ուստի հայերենի համար առանձին (ինքնուրույն հյուրընկալվող) տառատեսակ
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: { default: pageMeta['/'].hy.title, template: `%s | ${SITE_NAME}` },
   description: pageMeta['/'].hy.description,
   applicationName: SITE_NAME,
+  keywords: [...ALT_NAMES, 'շինարարություն Երևան', 'լողավազանի կառուցում', 'տան կառուցում', 'վերանորոգում', 'строительство Ереван', 'construction Yerevan'],
   alternates: { canonical: '/' },
   openGraph: { siteName: SITE_NAME, type: 'website', locale: 'hy_AM', alternateLocale: ['en_US', 'ru_RU'] },
   twitter: { card: 'summary_large_image' },
@@ -34,6 +35,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'GeneralContractor',
   name: SITE_NAME,
+  alternateName: ALT_NAMES,
   url: siteUrl,
   description: pageMeta['/'].hy.description,
   areaServed: 'Armenia',

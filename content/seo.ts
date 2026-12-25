@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import type { Lang } from '../components/LanguageContext';
 
 export const SITE_NAME = 'GARON Construction';
+// Անվան այլ գրելաձևերը՝ որ Google-ը գտնի նաև հայատառ և ռուսատառ որոնելիս
+export const ALT_NAMES = ['Գարոն', 'ԳԱՐՈՆ', 'Գարոն Կոնստրակշն', 'ԳԱՐՈՆ Կոնստրակշն', 'Գարոն շինարարական ընկերություն', 'Garon', 'Гарон', 'Гарон Констракшн'];
 
 // Հրապարակված հասցեն՝ NEXT_PUBLIC_SITE_URL փոփոխականով (Vercel-ում՝ ավտոմատ)
 export const siteUrl =
@@ -12,7 +14,7 @@ type M = { title: string; description: string };
 
 export const pageMeta: Record<string, Record<Lang, M>> = {
   '/': {
-    hy: { title: 'GARON Construction — շինարարություն և լողավազաններ', description: 'Ժամանակակից շինարարական լուծումներ՝ նախագծումից մինչև ամբողջական իրականացում։ Լողավազաններ, բնակելի տներ, վերանորոգում և հասարակական կառույցներ։ Երևան, Հայաստան։' },
+    hy: { title: 'GARON Construction (Գարոն) — շինարարական ընկերություն Երևանում', description: 'ԳԱՐՈՆ Կոնստրակշն (Գարոն շինարարական ընկերություն)՝ ժամանակակից շինարարական լուծումներ նախագծումից մինչև ամբողջական իրականացում։ Լողավազաններ, բնակելի տներ, վերանորոգում և հասարակական կառույցներ։ Երևան, Հայաստան։' },
     en: { title: 'GARON Construction — construction and swimming pools', description: 'Modern construction solutions from design to full completion: swimming pools, residential houses, renovation and public buildings. Yerevan, Armenia.' },
     ru: { title: 'GARON Construction — строительство и бассейны', description: 'Современные строительные решения от проектирования до полной сдачи: бассейны, жилые дома, ремонт и общественные здания. Ереван, Армения.' }
   },
