@@ -463,3 +463,6 @@
 .footerMsg a{width:42px;height:42px;border-radius:50%;display:grid!important;place-items:center;border:1px solid rgba(255,255,255,.18);color:#d5d6d7!important;transition:.25s}
 .footerMsg a:hover{border-color:var(--gold);color:var(--gold)!important;transform:translateY(-2px)}
 .msgLink.tg svg{color:#229ed9}
+/* Home philosophy: statement without heading */
+.philosophy .philosophyLead{max-width:1050px;margin:34px 0 44px;font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.5vw,36px);line-height:1.45;color:var(--ink)}
+@media(max-width:850px){.philosophy .philosophyLead{font-size:22px;line-height:1.5;margin:24px 0 34px}}
