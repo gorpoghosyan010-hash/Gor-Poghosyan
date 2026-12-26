@@ -448,3 +448,14 @@
 @media(min-width:851px){.vidFrames.vidWide .vidBackdrop{display:block!important;filter:blur(26px) brightness(.45) saturate(1.05);transform:scale(1.12)}}
 @media(max-width:850px){.vidFrames.vidMobileFull canvas.vidEl{background-position:center top}}
 .footerPhone{font-family:var(--font-montserrat),Arial,sans-serif;font-weight:500;font-size:20px!important;letter-spacing:.02em!important;color:#fff!important;margin-bottom:4px}.footerMail{font-size:13px!important;color:#a7aaad!important;margin-bottom:18px;text-transform:none!important;letter-spacing:.03em!important}
+/* WhatsApp / Viber */
+.chatFab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;flex-direction:column;gap:10px}
+.chatFabBtn{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.chatFabBtn:hover{transform:scale(1.08)}
+.chatFabBtn.wa{background:#25d366}.chatFabBtn.viber{background:#7360f2}
+@media(max-width:850px){.chatFab{right:14px;bottom:14px}.chatFabBtn{width:48px;height:48px}}
+.msgLinks{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 0}
+.msgLink{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px!important;padding:9px 14px;border:1px solid #d6d6d2;font-size:14px;color:var(--ink)}
+.msgLink.wa svg{color:#25d366}.msgLink.viber svg{color:#7360f2}
+.msgLink:hover{border-color:var(--gold)}
+.footerMsg{display:flex;gap:16px;margin:0 0 18px}.footerMsg a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d5d6d7}
