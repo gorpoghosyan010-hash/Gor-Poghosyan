@@ -467,3 +467,9 @@
 .philosophy .philosophyLead{max-width:1050px;margin:34px 0 44px;font-family:var(--font-display);font-weight:400;font-size:clamp(24px,2.5vw,36px);line-height:1.45;color:var(--ink)}
 @media(max-width:850px){.philosophy .philosophyLead{font-size:22px;line-height:1.5;margin:24px 0 34px}}
 .heroOutline{border:1px solid rgba(255,255,255,.55);color:#fff;background:transparent}.heroOutline:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+/* Hero actions: symmetric on mobile */
+@media(max-width:850px){
+  .heroSub .actions{width:100%;display:grid;grid-template-columns:1fr;gap:12px}
+  .heroSub .actions>a{justify-content:center;text-align:center;padding:16px 10px;min-height:52px;display:flex;align-items:center}
+  .heroSub .actions .quietLink{border:1px solid rgba(255,255,255,.25)}
+}
