@@ -5,7 +5,8 @@ import ContactForm from '../../components/ContactForm';
 import ModelVideo from '../../components/ModelVideo';
 import { useLanguage } from '../../components/LanguageContext';
 import { contact } from '../../content/i18n';
-import { siteConfig, hasSocials } from '../../content/siteConfig';
+import { siteConfig, hasSocials, waLink, viberLink } from '../../content/siteConfig';
+import { WhatsAppIcon, ViberIcon } from '../../components/MessengerIcons';
 
 export default function Contact() {
   const { lang } = useLanguage();
@@ -30,6 +31,15 @@ export default function Contact() {
             <Link className="bookingLink" href="/booking"><small>{t.bookingLabel}</small><strong>{t.bookingCta}</strong></Link>
             <div className="contactList">
               {siteConfig.phone && <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}><small>{t.phoneLabel}</small><strong>{siteConfig.phone}</strong></a>}
+              {(waLink || viberLink) && (
+                <div>
+                  <small>{t.messengerLabel}</small>
+                  <p className="msgLinks">
+                    {waLink && <a href={waLink} target="_blank" rel="noopener noreferrer" className="msgLink wa"><WhatsAppIcon size={18} /> WhatsApp</a>}
+                    {viberLink && <a href={viberLink} className="msgLink viber"><ViberIcon size={18} /> Viber</a>}
+                  </p>
+                </div>
+              )}
               {siteConfig.email && <a href={`mailto:${siteConfig.email}`}><small>{t.emailLabel}</small><strong>{siteConfig.email}</strong></a>}
               {hasSocials && (
                 <div>
