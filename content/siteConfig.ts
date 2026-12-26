@@ -2,7 +2,7 @@
 // երբ հեռախոսը կամ սոցցանցերը պատրաստ լինեն, պարզապես լրացրեք այստեղ։
 export const siteConfig = {
   email: 'info@garon.am',
-  phone: '',      // օր.՝ '+374 91 123 456'
+  phone: '+374 33 03 40 30',
   instagram: 'https://www.instagram.com/garon__construction/',
   facebook: ''    // օր.՝ 'https://www.facebook.com/garon...'
 };

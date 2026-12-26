@@ -447,3 +447,4 @@
 .vidFrames canvas.vidEl{background-size:cover;background-position:center;background-repeat:no-repeat}
 @media(min-width:851px){.vidFrames.vidWide .vidBackdrop{display:block!important;filter:blur(26px) brightness(.45) saturate(1.05);transform:scale(1.12)}}
 @media(max-width:850px){.vidFrames.vidMobileFull canvas.vidEl{background-position:center top}}
+.footerPhone{font-family:var(--font-montserrat),Arial,sans-serif;font-weight:500;font-size:20px!important;letter-spacing:.02em!important;color:#fff!important;margin-bottom:4px}.footerMail{font-size:13px!important;color:#a7aaad!important;margin-bottom:18px;text-transform:none!important;letter-spacing:.03em!important}
