@@ -5,8 +5,8 @@ import ContactForm from '../../components/ContactForm';
 import ModelVideo from '../../components/ModelVideo';
 import { useLanguage } from '../../components/LanguageContext';
 import { contact } from '../../content/i18n';
-import { siteConfig, hasSocials, waLink, viberLink } from '../../content/siteConfig';
-import { WhatsAppIcon, ViberIcon } from '../../components/MessengerIcons';
+import { siteConfig, hasSocials, waLink, viberLink, tgLink } from '../../content/siteConfig';
+import { WhatsAppIcon, ViberIcon, TelegramIcon } from '../../components/MessengerIcons';
 
 export default function Contact() {
   const { lang } = useLanguage();
@@ -37,6 +37,7 @@ export default function Contact() {
                   <p className="msgLinks">
                     {waLink && <a href={waLink} target="_blank" rel="noopener noreferrer" className="msgLink wa"><WhatsAppIcon size={18} /> WhatsApp</a>}
                     {viberLink && <a href={viberLink} className="msgLink viber"><ViberIcon size={18} /> Viber</a>}
+                    {tgLink && <a href={tgLink} target="_blank" rel="noopener noreferrer" className="msgLink tg"><TelegramIcon size={18} /> Telegram</a>}
                   </p>
                 </div>
               )}

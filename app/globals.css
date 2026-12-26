@@ -459,3 +459,7 @@
 .msgLink.wa svg{color:#25d366}.msgLink.viber svg{color:#7360f2}
 .msgLink:hover{border-color:var(--gold)}
 .footerMsg{display:flex;gap:16px;margin:0 0 18px}.footerMsg a{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d5d6d7}
+.footerMsg{gap:10px!important}
+.footerMsg a{width:42px;height:42px;border-radius:50%;display:grid!important;place-items:center;border:1px solid rgba(255,255,255,.18);color:#d5d6d7!important;transition:.25s}
+.footerMsg a:hover{border-color:var(--gold);color:var(--gold)!important;transform:translateY(-2px)}
+.msgLink.tg svg{color:#229ed9}
