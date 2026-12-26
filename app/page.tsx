@@ -28,7 +28,7 @@ export default function Home(){
    <h1 className="heroWord" aria-label={`GARON — ${t.heroTitle1} ${t.heroTitle2}`}>
     <span className="heroWordRow" aria-hidden="true">{'GARON'.split('').map((l, i) => <span key={i}>{l}</span>)}</span>
    </h1>
-   <Reveal delay={200}><div className="heroSub"><p className="heroLead">{t.heroLead}</p><div className="actions"><Link className="button gold" href="/projects">{t.viewWork}</Link><Link className="quietLink" href="/contact">{t.startProject}</Link></div></div></Reveal>
+   <Reveal delay={200}><div className="heroSub"><p className="heroLead">{t.heroLead}</p><div className="actions"><Link className="button heroOutline" href="/calculator">{t.heroCalc}</Link><Link className="quietLink" href="/contact">{t.startProject}</Link></div></div></Reveal>
   </div>
  </section>
  <section className="homeIntro philosophy sectionLight"><Reveal><p className="eyebrow dark">{t.philosophyEyebrow}</p><p className="philosophyLead">{t.philosophyText}</p><Link className="lineLink" href="/about">{t.philosophyLink}</Link></Reveal></section>
