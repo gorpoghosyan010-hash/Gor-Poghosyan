@@ -284,8 +284,8 @@ export const serviceDetailPages = {
     en: {
       title: 'Swimming Pool Construction', lead: 'Pools — from concept to finished result.',
       approachTitle1: 'Water changes', approachTitle2: 'the character of a space.',
-      approachText1: 'We create pools that become the main accent of the house and the entire yard — combining architecture, modern design and high construction quality.',
-      approachText2: "Every project is individual; we take into account the features of the site, the style of the house and the client's preferences, creating a solution that is beautiful today and still relevant years from now.",
+      approachText1: 'We build pools that become the main accent of the house and the entire yard — combining architecture, modern design and high construction quality.',
+      approachText2: "Every project is individual; we take into account the features of the site, the style of the house and the client's preferences, offering solutions that are beautiful and one of a kind today while staying relevant for years to come. Pools — from idea to finished result.",
       approachText3: 'Thoughtful design. Precise execution. A pool that becomes part of your home.',
       steps: [
         { t: 'IDEA & DESIGN', d: 'We understand your preferences and the features of the site, shaping an individual pool solution.' },
@@ -297,8 +297,8 @@ export const serviceDetailPages = {
     ru: {
       title: 'Строительство бассейнов', lead: 'Бассейны — от идеи до готового результата.',
       approachTitle1: 'Вода меняет', approachTitle2: 'характер пространства.',
-      approachText1: 'Мы создаём бассейны, которые становятся главным акцентом дома и всего двора, сочетая архитектуру, современный дизайн и высокое качество строительства.',
-      approachText2: 'Каждый проект индивидуален: мы учитываем особенности участка, стиль дома и предпочтения заказчика, создавая решение, которое красиво сегодня и остаётся актуальным спустя годы.',
+      approachText1: 'Мы строим бассейны, которые становятся главным акцентом дома и всего двора, сочетая архитектуру, современный дизайн и высокое качество строительства.',
+      approachText2: 'Каждый проект индивидуален: мы учитываем особенности участка, стиль дома и предпочтения заказчика, предлагая решения, которые будут красивыми и неповторимыми сегодня и сохранят актуальность спустя годы. Бассейны — от идеи до готового результата.',
       approachText3: 'Продуманный дизайн. Точное исполнение. Бассейн, который становится частью вашего дома.',
       steps: [
         { t: 'ИДЕЯ И ДИЗАЙН', d: 'Понимаем ваши предпочтения и особенности участка, формируя индивидуальное решение для бассейна.' },
