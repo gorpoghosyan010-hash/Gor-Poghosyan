@@ -7,7 +7,7 @@
 | Բաժին | Կարգավիճակ | Նյութ |
 |---|---|---|
 | GARON | ✅ պատրաստ (5 սթորի՝ social/stories/garon/) | ներածություն, ծառայություններ, 5 քայլ, ինչ եք ստանում, արժեքներ |
-| Լողավազաններ | ⏳ հաջորդը | pool-A, pool-B (marketing/instagram/assets/owner/*/enhanced)՝ սկիզբ → ընթացք → արդյունք |
+| Լողավազաններ | ✅ պատրաստ (6 սթորի՝ social/stories/pools/) | pool-A, pool-B (marketing/instagram/assets/owner/*/enhanced)՝ սկիզբ → ընթացք → արդյունք |
 | Տներ | ⏳ | house-A (հիմք → կարկաս → երեկոյան լույսեր), house-B-wood (բնօրինակ, առանց մշակման) |
 | Ընթացք | ⏳ | public/projects/house-01, pool-02 (ամրան, բետոն, կաղապար, շարում) |
 | Կապ | ⏳ | social/stories/contact/draft-cta.jpg («Պատրա՞ստ եք սկսել»)՝ առաջինը, հաշվիչ (garon.am/calculator), կայք |
