@@ -7,7 +7,7 @@ export const siteConfig = {
   viber: '+37433034030',
   telegram: '+37433034030',   // կամ օգտանուն, օր.՝ 'garon_construction'
   instagram: 'https://www.instagram.com/garon__construction/',
-  facebook: ''    // օր.՝ 'https://www.facebook.com/garon...'
+  facebook: 'https://www.facebook.com/share/1MSCjDANXd/'
 };
 
 export const waLink = siteConfig.whatsapp ? `https://wa.me/${siteConfig.whatsapp}` : '';
