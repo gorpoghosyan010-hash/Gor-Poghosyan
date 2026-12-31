@@ -68,5 +68,4 @@ def make(pid,out,seed,plan_side):
 O='/home/user/Gor-Poghosyan/social/stories/renovation/'
 make(6527069,O+'2-interior.jpg',1,'r')
 make(6316065,O+'4-interior.jpg',2,'l')
-make(6588580,O+'6-interior.jpg',3,'r')
-make(6782567,O+'8-interior.jpg',4,'l')
+make(6782567,O+'6-interior.jpg',4,'l')
