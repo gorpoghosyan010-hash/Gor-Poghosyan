@@ -19,7 +19,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#GARON #garonconstruction #շինարարություն #վերանորոգում #Երևան #Հայաստան #construction #yerevan #armenia
+#շինարարություն #վերանորոգում #լողավազան #Երևան #garonconstruction
 
 ---
 
@@ -39,7 +39,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#ինտերիեր #վերանորոգում #հյուրասենյակ #ինտերիերիդիզայն #Երևան #interiordesign #livingroom #renovation #GARON
+#վերանորոգում #ինտերիեր #հյուրասենյակ #Երևան #garonconstruction
 
 ---
 
@@ -58,7 +58,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#տուն #բնակարան #տանկառուցում #սեփականտուն #Երևան #Հայաստան #housedesign #yerevan #GARON
+#տուն #բնակարան #շինարարություն #Երևան #garonconstruction
 
 ---
 
@@ -78,7 +78,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#խոհանոց #խոհանոցիդիզայն #ինտերիեր #վերանորոգում #Երևան #kitchendesign #interiordesign #renovation #GARON
+#վերանորոգում #խոհանոց #ինտերիեր #Երևան #garonconstruction
 
 ---
 
@@ -98,7 +98,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#լողավազան #լողավազանիկառուցում #բակ #այգի #Երևան #Հայաստան #pooldesign #swimmingpool #GARON
+#լողավազան #լողավազանիկառուցում #բակ #Երևան #garonconstruction
 
 ---
 
@@ -118,7 +118,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#լոգասենյակ #լոգասենյակիդիզայն #վերանորոգում #ինտերիեր #Երևան #bathroomdesign #renovation #interiordesign #GARON
+#վերանորոգում #լոգասենյակ #ինտերիեր #Երևան #garonconstruction
 
 ---
 
@@ -138,7 +138,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#տուն #տանկառուցում #տանդիզայն #ճարտարապետություն #Հայաստան #housedesign #architecture #armenia #GARON
+#տուն #տանկառուցում #շինարարություն #Հայաստան #garonconstruction
 
 ---
 
@@ -158,7 +158,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#ննջասենյակ #ինտերիեր #ինտերիերիդիզայն #վերանորոգում #Երևան #bedroomdesign #interiordesign #GARON
+#վերանորոգում #ննջասենյակ #ինտերիեր #Երևան #garonconstruction
 
 ---
 
@@ -167,7 +167,7 @@
 
 🪵 Քար և փայտ ինտերիերում
 
-Քարը սենյակին շուք է տալիս, փայտը՝ ջերմություն։
+Քարը սենյակը դարձնում է գեղեցիկ, փայտը՝ տաք ու հարմարավետ։
 
 ✅ Անվճար այց և չափագրում
 ✅ Մանրամասն նախահաշիվ
@@ -178,7 +178,7 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#բնականնյութեր #ինտերիեր #վերանորոգում #դիզայն #Երևան #naturalmaterials #interiordesign #GARON
+#վերանորոգում #ինտերիեր #դիզայն #Երևան #garonconstruction
 
 ---
 
@@ -198,4 +198,4 @@
 💬 WhatsApp · Viber · Telegram
 🌐 garon.am
 
-#նախասրահ #ինտերիեր #վերանորոգում #Երևան #interiordesign #hallway #GARON
+#վերանորոգում #նախասրահ #ինտերիեր #Երևան #garonconstruction
