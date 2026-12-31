@@ -12,7 +12,7 @@ const css=`<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armen
 const num=(i,n)=>n>1?`${String(i).padStart(2,'0')} / ${String(n).padStart(2,'0')}`:'GARON.AM';
 const L={
  // full-bleed photo, text bottom (variant A)
- full:(s,i,n)=>`<div style="position:absolute;inset:0;background:url(${img(s.img)}) ${s.pos||'center'}/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.35) 0%,rgba(20,18,16,0) 22%,rgba(20,18,16,0) 42%,rgba(20,18,16,.8) 100%)"></div>
+ full:(s,i,n)=>`<div style="position:absolute;inset:0;background:url(${img(s.img)}) ${s.pos||'center'}/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,16,.35) 0%,rgba(20,18,16,0) 22%,rgba(20,18,16,0) ${s.dark?30:42}%,rgba(20,18,16,${s.dark?.9:.8}) ${s.dark?78:100}%,rgba(20,18,16,${s.dark?.92:.8}) 100%)"></div>
  <div class="top" style="color:rgba(244,241,234,.85)"><div>${logo(66,'dark')}</div><div>${num(i,n)}</div></div>
  <div style="position:absolute;left:80px;right:80px;bottom:${s.swipe?130:90}px">${s.eb?`<div class="eb" style="color:${t.lacc}">${s.eb}</div>`:''}<div class="h" style="color:#f4f1ea;font-size:${s.fs||84}px">${s.h.replace(/<span>/g,`<span style="color:${t.lacc}">`)}</div>${s.t?`<div class="line" style="background:${t.lacc}"></div><div class="t" style="color:rgba(244,241,234,.86)">${s.t}</div>`:''}</div>
  ${s.swipe?`<div style="position:absolute;right:80px;bottom:70px;font-family:Montserrat;font-size:20px;letter-spacing:.3em;color:rgba(244,241,234,.8)">ԹԵՐԹԵՔ →</div>`:''}`,
