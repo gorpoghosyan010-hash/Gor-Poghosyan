@@ -1,5 +1,5 @@
 """Reel: raw concrete -> white line drawing -> flash -> finished kitchen -> details -> end card. Run from repo root: python3 marketing/instagram/tools/reel01.py out.mp4"""
-import cv2,numpy as np,subprocess,sys,os,wave,tempfile
+import cv2,numpy as np,subprocess,sys,tempfile
 from multiprocessing import Pool
 A='marketing/instagram/assets/reel01/';W,H,FPS=1080,1920,30
 def up(n):
@@ -57,23 +57,8 @@ def segment(a):
                 q=ea*ease((t-.9)/.7);f=f*(1-q)+e[...,:3]*q
         ff.stdin.write(f.clip(0,255).astype('uint8').tobytes())
     ff.stdin.close();ff.wait();return path
-def audio(path,total):
-    sr=44100;t=np.arange(int(total*sr))/sr;y=np.zeros_like(t);rng=np.random.default_rng(1)
-    for k,ch in enumerate([(110,164.8,220,277.2),(92.5,138.6,185,220,277.2),(73.4,146.8,185,220),(82.4,164.8,207.7,246.9)]*2):
-        s=k*3.0;e=np.clip((t-s)/1.2,0,1)*np.clip((s+3.9-t)/1.4,0,1)
-        for f in ch:
-            for d in(.998,1.003): y+=e*np.sin(2*np.pi*f*d*t+rng.random()*6)*.03*(110/f)**.35
-    noise=rng.normal(size=t.size);lp=np.convolve(noise,np.ones(24)/24,'same')
-    y+=lp*.5*np.clip((t-4.4)/1.5,0,1)**3*(t<5.98)                                # riser
-    b=t-5.95;on=b>0;y+=on*np.sin(2*np.pi*(46*b+9*(1-np.exp(-b*9))))*np.exp(-np.clip(b,0,9)*2.6)*.5   # impact
-    c=6.0
-    for f0 in [2.2,1.6,1.6,1.6,1.5,1.7]:
-        c+=f0;b=t-c;y+=lp*.22*np.exp(-(b/.09)**2)
-        y+=(b>0)*np.sin(2*np.pi*880*b)*np.exp(-np.clip(b,0,9)*5)*.025
-    y*=np.clip(t/.6,0,1)*np.clip((total-t)/1.3,0,1);y=np.tanh(y*1.5)*.7
-    with wave.open(path,'wb') as w: w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((y*32767).astype('<i2').tobytes())
 if __name__=='__main__':
     out=sys.argv[1];d=tempfile.mkdtemp();J=[(n,s,f'{d}/{i}.mp4') for i,(n,s) in enumerate(SHOTS)]
     with Pool(4) as p: P=p.map(segment,J,chunksize=1)
-    open(d+'/l.txt','w').write(''.join(f"file '{x}'\n" for x in P));audio(d+'/a.wav',sum(s for _,s in SHOTS))
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',d+'/l.txt','-i',d+'/a.wav','-c:v','copy','-c:a','aac','-b:a','160k','-shortest','-movflags','+faststart',out],check=True)
+    open(d+'/l.txt','w').write(''.join(f"file '{x}'\n" for x in P))
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',d+'/l.txt','-c:v','copy','-an','-movflags','+faststart',out],check=True)
