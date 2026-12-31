@@ -28,6 +28,6 @@ const page=([im,h,t],foot)=>`<div style="position:absolute;left:0;right:0;top:0;
 <div style="position:absolute;left:80px;right:80px;top:1010px"><div style="font-family:'Noto Serif Armenian';font-weight:300;font-size:58px;line-height:1.1">${h.replace('<span>','<span style="color:#a8864f">')}</div><div style="font-size:28px;line-height:1.45;color:#5f6064;font-weight:300;margin-top:20px">${t}</div></div>
 <div style="position:absolute;right:80px;bottom:40px;font-family:Montserrat;font-size:18px;letter-spacing:.3em;color:#8a8b8f">${foot} · GARON.AM</div>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});
-for(const [out,set,foot] of SETS){fs.mkdirSync(out,{recursive:true});
+for(const [out,set,foot] of SETS.filter(x=>!process.argv[2]||x[0].endsWith(process.argv[2]))){fs.mkdirSync(out,{recursive:true});
 for(let i=0;i<set.length;i++){await p.setContent('<html><head>'+F+'</head><body>'+page(set[i],foot)+'</body></html>');await p.waitForLoadState('networkidle').catch(()=>{});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);await p.screenshot({path:`${out}/0${i+1}.jpg`,type:'jpeg',quality:93});}}
 await b.close();})();
