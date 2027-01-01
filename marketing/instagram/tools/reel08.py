@@ -4,7 +4,7 @@ from multiprocessing import Pool
 A='marketing/instagram/assets/reel08/';W,H,FPS=1080,1920,30;cv2.setNumThreads(1)
 # name, mark centre on the wrong and on the right picture (fractions of the frame)
 P=[('tv',(.56,.67),(.56,.50)),('robot',(.42,.58),(.50,.54)),('ac',(.80,.42),(.80,.25)),('curtain',(.55,.16),(.55,.16)),('bed',(.78,.82),(.72,.56)),('switch',(.5,.5),(.5,.5))]
-CUT,DUR,END=1.15,2.4,3.0;N=round((len(P)*DUR+END)*FPS)
+CUT,DUR,END=1.2,2.4,3.0;N=round((len(P)*DUR+END)*FPS)
 ease=lambda x:float((lambda v:v*v*(3-2*v))(np.clip(x,0,1)))
 X=[np.float32([[-88,-98],[-20,-20],[82,102]]),np.float32([[90,-96],[12,2],[-80,94]])];V=[np.float32([[-118,-8],[-72,26],[-38,76],[10,2],[72,-66],[136,-118]])]
 def load(n):
@@ -41,14 +41,15 @@ def seg(a):
         ff.stdin.write(f.clip(0,255).astype('uint8').tobytes())
     ff.stdin.close();ff.wait();return out
 def audio(path):
-    """only soft marker strokes; music is added in Instagram"""
+    """100 BPM music (cuts fall on the beat: 1.2 s / 2.4 s) plus soft marker strokes"""
     R=48000;n=int(N/FPS*R);o=np.zeros(n,'f4');p=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','marketing/instagram/assets/reel07/pencil.mp3','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,'<f4')
     e=np.convolve(np.abs(p),np.ones(2400)/2400,'same');s=max(0,int(e[:len(p)-9000].argmax())-1500)
     def put(t,d,g): a=p[s:s+int(d*R)].copy();a/=np.abs(a).max()+1e-6;m=len(a);a*=np.minimum(1,np.minimum(np.arange(m)/400,np.arange(m)[::-1]/2400))*g;i=int(t*R);o[i:i+m]+=a
     for k in range(len(P)): b=k*DUR;put(b+.3,.17,.3);put(b+.49,.17,.3);put(b+CUT+.3,.27,.3)
+    m=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',A+'music.mp3','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,'<f4')[:n].copy();m[-int(.8*R):]*=np.linspace(1,0,int(.8*R)) if len(m)==n else 1;o*=.8;o[:len(m)]+=m*.75
     w=wave.open(path,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(R);w.writeframes((o.clip(-1,1)*32767).astype('<i2').tobytes());w.close()
 if __name__=='__main__':
     TMP=tempfile.mkdtemp();subprocess.run(['node','marketing/instagram/tools/reel08_end.js',TMP+'/end.png'],check=True);audio(TMP+'/a.wav');q=np.linspace(0,N,9).astype(int)
     with Pool(4) as p: F=p.map(seg,[(q[i],q[i+1],f'{TMP}/{i}.mp4') for i in range(8)],chunksize=1)
     open(TMP+'/l.txt','w').write(''.join(f"file '{x}'\n" for x in F))
-    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',TMP+'/l.txt','-i',TMP+'/a.wav','-c:v','copy','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart',sys.argv[1]],check=True);print('duration',N/FPS)
+    subprocess.run(['ffmpeg','-y','-v','error','-f','concat','-safe','0','-i',TMP+'/l.txt','-i',TMP+'/a.wav','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',sys.argv[1]],check=True);print('duration',N/FPS)
