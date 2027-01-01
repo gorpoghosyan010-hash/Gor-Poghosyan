@@ -3,7 +3,7 @@ import cv2,numpy as np,subprocess,sys,tempfile,wave
 from multiprocessing import Pool
 A='marketing/instagram/assets/reel08/';W,H,FPS=1080,1920,30;cv2.setNumThreads(1)
 # name, mark centre on the wrong and on the right picture (fractions of the frame)
-P=[('tv',(.56,.67),(.56,.50)),('robot',(.42,.58),(.50,.50)),('ac',(.80,.42),(.80,.25)),('curtain',(.55,.16),(.55,.16)),('bed',(.78,.82),(.72,.56)),('switch',(.5,.5),(.5,.5))]
+P=[('tv',(.56,.67),(.56,.50)),('robot',(.42,.58),(.50,.54)),('ac',(.80,.42),(.80,.25)),('curtain',(.55,.16),(.55,.16)),('bed',(.78,.82),(.72,.56)),('switch',(.5,.5),(.5,.5))]
 CUT,DUR,END=1.15,2.4,3.0;N=round((len(P)*DUR+END)*FPS)
 ease=lambda x:float((lambda v:v*v*(3-2*v))(np.clip(x,0,1)))
 X=[np.float32([[-88,-98],[-20,-20],[82,102]]),np.float32([[90,-96],[12,2],[-80,94]])];V=[np.float32([[-118,-8],[-72,26],[-38,76],[10,2],[72,-66],[136,-118]])]
